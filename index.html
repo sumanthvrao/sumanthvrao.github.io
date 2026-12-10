@@ -155,6 +155,24 @@
             .paper-award a:focus {
                 color: #e4035c;
             }
+            /* Plain-text toggle styled like the section links */
+            .pub-more-toggle {
+                margin: 0 0 12px;
+                padding: 0;
+                color: #2f5d8a;
+                background: none;
+                border: none;
+                font: inherit;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .pub-more-toggle .fa {
+                margin-right: 4px;
+            }
+            .pub-more-toggle:hover,
+            .pub-more-toggle:focus {
+                color: #e4035c;
+            }
             .pub-note {
                 margin: 0;
                 font-size: 12.5px;
@@ -356,20 +374,7 @@
 
                     <!-- Publications -->
                     <section id="publications">
-                        <div class="project-category"><h5>Publications</h5></div>
-
-                        <div class="pub" id="pulse-sigmetrics27">
-                            <b>Taking the Pulse: Internet Monitoring of
-                            Hospital Networks</b>
-                            <div class="pub-authors">
-                                <b>Sumanth Rao</b>, Ye Shu, Paul Chung, Seoyoung
-                                Kweon, Kartikeyan Subramanyam, Christian Dameff,
-                                Jeff Tully, Stefan Savage, Geoffrey M. Voelker.
-                            </div>
-                            <div class="pub-venue">
-                                <em>ACM SIGMETRICS, Atlanta, Georgia, July 2027</em>
-                            </div>
-                        </div>
+                        <div class="project-category"><h5 id="pubs-heading">Publications</h5></div>
 
                         <div class="pub">
                             <a href="papers/rao-oakland-2026.pdf"><b>Lost in
@@ -403,6 +408,19 @@
                             </div>
                         </div>
 
+                        <div class="pub" id="pulse-sigmetrics27">
+                            <b>Taking the Pulse: Internet Monitoring of
+                            Hospital Networks</b>
+                            <div class="pub-authors">
+                                <b>Sumanth Rao</b>, Ye Shu, Paul Chung, Seoyoung
+                                Kweon, Kartikeyan Subramanyam, Christian Dameff,
+                                Jeff Tully, Stefan Savage, Geoffrey M. Voelker.
+                            </div>
+                            <div class="pub-venue">
+                                <em>ACM SIGMETRICS, Atlanta, Georgia, July 2027</em>
+                            </div>
+                        </div>
+
                         <div class="pub">
                             <a href="https://bleauto.sysnet.ucsd.edu"><b>BLE
                             Theft Auto: Evaluating the Security of Aftermarket
@@ -430,20 +448,6 @@
                         </div>
 
                         <div class="pub">
-                            <a href="https://kizhikevich.github.io/assets/papers/ripe_paper.pdf"><b>Rooting
-                            Out Incorrect RIPE Atlas Probe Geolocations</b></a>
-                            <div class="pub-authors">
-                                Katherine Izhikevich, Ben Du, Manda Tran,
-                                <b>Sumanth Rao</b>, Alisha Ukani, Ray Bellis,
-                                Liz Izhikevich.
-                            </div>
-                            <div class="pub-venue">
-                                <em>ACM Internet Measurement Conference (IMC),
-                                Karlsruhe, Germany, October 2026</em>
-                            </div>
-                        </div>
-
-                        <div class="pub">
                             <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2836824"><b>Patient
                             Care Technology Disruptions Associated With the
                             CrowdStrike Outage</b></a>
@@ -460,6 +464,21 @@
                                 News:
                                 <a href="https://www.wired.com/story/at-least-750-us-hospitals-faced-disruptions-during-last-years-crowdstrike-outage-study-finds/">Wired</a>,
                                 <a href="https://www.forbes.com/sites/davidchou/2025/07/21/a-year-after-the-outage-for-healthcare-cios/">Forbes</a>
+                            </div>
+                        </div>
+
+                        <div id="more-pubs">
+                        <div class="pub">
+                            <a href="https://kizhikevich.github.io/assets/papers/ripe_paper.pdf"><b>Rooting
+                            Out Incorrect RIPE Atlas Probe Geolocations</b></a>
+                            <div class="pub-authors">
+                                Katherine Izhikevich, Ben Du, Manda Tran,
+                                <b>Sumanth Rao</b>, Alisha Ukani, Ray Bellis,
+                                Liz Izhikevich.
+                            </div>
+                            <div class="pub-venue">
+                                <em>ACM Internet Measurement Conference (IMC),
+                                Karlsruhe, Germany, October 2026</em>
                             </div>
                         </div>
 
@@ -525,6 +544,37 @@
                                 <a href="https://techxplore.com/news/2023-03-spying.html">Tech Xplore</a>
                             </div>
                         </div>
+                        </div>
+
+                        <button type="button" class="pub-more-toggle"
+                        aria-controls="more-pubs" aria-expanded="false"
+                        hidden><i class="fa fa-caret-down" aria-hidden="true"></i><span>All publications</span></button>
+                        <script>
+                            (function () {
+                                var more = document.getElementById("more-pubs");
+                                var btn = document.querySelector(".pub-more-toggle");
+                                var heading = document.getElementById("pubs-heading");
+                                function setExpanded(open) {
+                                    more.hidden = !open;
+                                    btn.setAttribute("aria-expanded", String(open));
+                                    btn.querySelector("span").textContent = open ? "Selected publications" : "All publications";
+                                    heading.textContent = open ? "All Publications" : "Selected Publications";
+                                    btn.querySelector(".fa").className = open ? "fa fa-caret-up" : "fa fa-caret-down";
+                                }
+                                btn.hidden = false;
+                                btn.addEventListener("click", function () {
+                                    setExpanded(more.hidden);
+                                });
+                                // The "Publications" link at the top (or arriving
+                                // via #publications) shows the full list
+                                document.querySelectorAll('a[href="#publications"]').forEach(function (a) {
+                                    a.addEventListener("click", function () {
+                                        setExpanded(true);
+                                    });
+                                });
+                                setExpanded(location.hash === "#publications");
+                            })();
+                        </script>
 
                         <p class="pub-note"><sup>*</sup>Equal contribution.</p>
                     </section>
