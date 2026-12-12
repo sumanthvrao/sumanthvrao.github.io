@@ -37,7 +37,7 @@
     <p>
       <a href="https://github.com/zeek/zeek">Zeek</a> (formerly Bro) is a
       powerful passive network monitoring tool that generates detailed logs of
-      network activity (HTTP, DNS, SSL, etc.) and configure rules for anomaly
+      network activity (HTTP, DNS, SSL, etc.) and lets you write scripts for anomaly
       detection. If you are a network tinkerer like me, and want to monitor your
       own home network traffic, Zeek is a great tool to start with. In this
       blogpost, I'll walk through how I set up Zeek to monitor my home network
@@ -51,20 +51,19 @@
       network traffic (e.g., I use <a href="https://pi-hole.net/">pi-hole</a> as
       a DNS sinkhole to block tracking requests). For the crux of the setup, I
       use the Asuswrt-Merlin firmware on the ASUS router to forward traffic to
-      the Raspberry Pi via iptables. Indeed, a cheap managed switch that can
+      the Raspberry Pi via iptables. Indeed, a cheap managed switch that
       does traffic mirroring (e.g., <a
       href="https://www.amazon.com/dp/B00K4DS5KU">TP-link TL-SG108E</a>)
-      certainly helps! The only downside is that this is a Layer 3 mirroring,
-      which means it's not a packet-level full mirror (which managed switches
-      may offer), but works if the volume of traffic is not too high (ideal for
-      a small home network). Overall, this approach requires:
+      certainly helps! The only downside of the iptables approach is that it's
+      Layer 3 mirroring, so you get IP packets but not MAC addresses or most
+      device-to-device traffic, which is fine for a small home network. Overall, this approach requires:
     </p>
 
     <ul>
       <li> 1x Raspberry Pi 5 (8GB RAM)</li>
-      <li> 1x ASUS RT-AC66U router (or any other router that supports flashing
+      <li> 1x ASUS RT-AC66U B1 router (or any other router that supports flashing
       custom firmware)</li>
-      <li> Some ethernet cables or extra switches/wireless APs if you cant to
+      <li> Some ethernet cables or extra switches/wireless APs if you want to
       monitor the entire home network</li>
     </ul>
 
@@ -77,7 +76,7 @@
       <li> Connect the ASUS router to your modem (in bridge mode) and the
       Raspberry Pi to the ASUS router via ethernet.</li>
       <li> The Raspberry Pi operates in <strong>listen-only mode</strong>—it
-      passively monitors network traffic and does not route or process packets.</li>
+      passively monitors network traffic and does not route or process packets (Pi-hole on the same Pi does answer DNS, though).</li>
       <!-- <li> Debug your network connections using tools like nmap (e.g.,
       <code>nmap -sP 192.168.50.0/24</code> to see if the Raspberry Pi is
       reachable).</li> -->
@@ -86,22 +85,28 @@
 
     <h2>ASUS Router Configuration</h2>
     <ul>
-      <li> Install the Asuswrt-Merlin firmware on the ASUS router (Adminstration
+      <li> Install the Asuswrt-Merlin firmware on the ASUS router (Administration
       → Firmware Upgrade → Upload firmware file). I used
       <a href="https://www.asuswrt-merlin.net/download">Asuswrt-Merlin
       downloads</a>
-      to find the correct firmware (RT-AC68U for my router). Alternatively, I
-      believe you can also use OpenWrt or DD-WRT if you prefer.
+      to find the correct firmware (the RT-AC68U build, which is the same hardware as the RT-AC66U B1). Alternatively, I
+      believe you can also use OpenWrt or DD-WRT if you prefer, though Wi-Fi support on this Broadcom
+      hardware is weak.
       </li>
-      <li> Enable SSH connections to the ASUS router (found in Administration →
-      System).</li>
+      <li> Enable SSH and "JFFS custom scripts and configs" (both in
+      Administration → System).</li>
+      <li> Disable NAT Acceleration (LAN → Switch Control), otherwise most
+      packets skip iptables and never get copied.</li>
       <li> Setup iptables rules to forward traffic to the Raspberry Pi IP
-      address (192.168.50.X). Reboot the router to apply the changes.
+      address (192.168.50.X). Reboot the router (or run service restart_firewall) to apply the changes.
       <pre><code>>> vi /jffs/scripts/firewall-start
 #!/bin/sh
-iptables -t mangle -A PREROUTING  -i br0 -j TEE --gateway 192.168.50.X
-iptables -t mangle -A POSTROUTING -o br0 -j TEE --gateway 192.168.50.X
+modprobe xt_TEE   # Merlin doesn't load the TEE module on its own
+iptables -t mangle -A PREROUTING  -i br0 ! -s 192.168.50.X -j TEE --gateway 192.168.50.X
+iptables -t mangle -A POSTROUTING -o br0 ! -d 192.168.50.X -j TEE --gateway 192.168.50.X
 >> chmod +x /jffs/scripts/firewall-start</code></pre>
+      This only copies IPv4, so add matching ip6tables rules if you use IPv6.
+      If nothing shows up, <code>grep custom_script /tmp/syslog.log</code> on the router tells you whether the script actually ran.
       </li>
       <li> Verify that the traffic is being forwarded to the Raspberry Pi by
       running the following command. You should immediately see the traffic that
@@ -123,16 +128,24 @@ sudo tcpdump -i eth0 -n</code></pre>
 # Address ~ Label for the network
 192.168.0.0/16  Home network
 
-# /opt/zeek/etc/node.cfg [zeek]
+# /opt/zeek/etc/node.cfg
+[zeek]
 type=standalone
 host=localhost
 interface=eth0
 
 # /opt/zeek/etc/zeekctl.cfg
-# Optional: Configure email notifications for alerts
-# and increasing the log rotation interval.
+# Optional: email alerts (needs a working sendmail, or mail piles up on disk)
+# and a longer log rotation interval.
 MailTo="email@domain.com"
-LogRotationInterval = 7200</code></pre>
+LogRotationInterval = 7200
+
+# /opt/zeek/share/zeek/site/local.zeek
+# Otherwise Zeek drops the Pi's own packets (e.g. Pi-hole replies) as "bad checksum".
+redef ignore_checksums = T;
+
+# crontab -e: restarts Zeek after a crash or reboot
+*/5 * * * * /opt/zeek/bin/zeekctl cron</code></pre>
 
     <h3>Grafana Dashboard</h3>
     <p>
@@ -147,7 +160,8 @@ LogRotationInterval = 7200</code></pre>
       repo</a> that converts Zeek logs to a SQLite database for easier querying.
       You would want to place this script into a cron job to run periodically
       (and I write the default output into
-      <code>/var/lib/grafana/data/zeek_logs.db</code>). Lastly, Grafana offers
+      <code>/var/lib/grafana/data/zeek_logs.db</code>, which Grafana reads with the frser-sqlite-datasource
+      plugin). Lastly, the community has
       some pre-built dashboards for Zeek (e.g., <a
       href="https://github.com/hackertarget/pcap-did-what">pcap-did-what</a>),
       which I customized to track the metrics I care about most. You can use the
