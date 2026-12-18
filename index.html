@@ -134,10 +134,40 @@
             .project-category h5 {
                 margin-bottom: 6px;
             }
-            /* Compact, single-column publication entries */
+            /* Publication entries: 160px thumbnail beside the text */
             .pub {
-                margin-bottom: 12px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin-bottom: 16px;
                 line-height: 1.4;
+            }
+            .pub-text {
+                flex: 1;
+                min-width: 0;
+            }
+            /* A fixed box, so nothing shifts while media loads. The picture
+               is never cropped (add class "cover" to fill the box instead),
+               and it is not clickable: no lightbox, no video controls. */
+            .pub-thumb {
+                flex: 0 0 160px;
+                height: 120px;
+            }
+            .pub-thumb img,
+            .pub-thumb video {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                pointer-events: none;
+                user-select: none;
+            }
+            .pub-thumb.cover img,
+            .pub-thumb.cover video {
+                object-fit: cover;
+            }
+            .pub-thumb video::-webkit-media-controls-start-playback-button {
+                display: none !important;
             }
             .pub-authors,
             .pub-venue,
@@ -220,6 +250,15 @@
                 }
                 .pub .paper-award {
                     margin-left: 0;
+                }
+            }
+            @media only screen and (max-width: 576px) {
+                .pub {
+                    gap: 12px;
+                }
+                .pub-thumb {
+                    flex-basis: 96px;
+                    height: 72px;
                 }
             }
         </style>
@@ -383,175 +422,206 @@
 
                     <!-- Publications -->
                     <section id="publications">
+                        <!-- Thumbnails live in images/pubs/. To change one, run
+                             images/pubs/thumb.sh <new image or video> <name>
+                             e.g. images/pubs/thumb.sh ~/Downloads/car.mov ble-theft-auto 0:12 6
+                             It replaces images/pubs/<name>.* and prints the
+                             pub-thumb line to use (only needed when switching
+                             between an image and a video). An empty pub-thumb
+                             div keeps a paper's text aligned with no picture. -->
                         <div class="project-category"><h5 id="pubs-heading">Publications</h5></div>
 
                         <div class="pub">
-                            <a href="papers/rao-oakland-2026.pdf"><b>Lost in
-                            Translation: Text Message Spoofing via Email</b></a>
-                            <span class="paper-award">
-                                <i class="fa fa-trophy" aria-hidden="true"></i><a
-                                href="https://sp2026.ieee-security.org/awards_papers.html">Distinguished
-                                Paper Award</a>
-                                <i class="fa fa-trophy" aria-hidden="true"></i>Finalist,
-                                CSAW Applied Research Competition
-                            </span>
-                            <div class="pub-authors">
-                                <b>Sumanth Rao</b>, Ye Shu, Stefan Savage, Aaron
-                                Schulman, Geoffrey M. Voelker, Enze Liu.
-                            </div>
-                            <div class="pub-venue">
-                                <em>IEEE Symposium on Security and Privacy
-                                (Oakland), San Francisco, May 2026</em>
-                            </div>
-                            <div class="pub-links">
-                                <a href="talks/oakland26-lost-in-translation.pdf">slides</a>
-                                |
-                                <a href="papers/CSAW-poster.pdf">CSAW poster</a>
-                                |
-                                <a href="https://support.apple.com/en-us/125884">CVE-2025-46311</a>
-                                |
-                                News:
-                                <a href="https://techxplore.com/news/2026-06-verizon-apple-hidden-texting-flaw.html">TechXplore</a>,
-                                <a href="https://today.ucsd.edu/story/from-verizon-to-apple-a-hidden-texting-flaw-has-finally-been-patched">UCSD
-                                News</a>
+                            <div class="pub-thumb"><img src="images/pubs/lost-in-translation.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-text">
+                                <a href="papers/rao-oakland-2026.pdf"><b>Lost in
+                                Translation: Text Message Spoofing via Email</b></a>
+                                <span class="paper-award">
+                                    <i class="fa fa-trophy" aria-hidden="true"></i><a
+                                    href="https://sp2026.ieee-security.org/awards_papers.html">Distinguished
+                                    Paper Award</a>
+                                    <i class="fa fa-trophy" aria-hidden="true"></i>Finalist,
+                                    CSAW Applied Research Competition
+                                </span>
+                                <div class="pub-authors">
+                                    <b>Sumanth Rao</b>, Ye Shu, Stefan Savage, Aaron
+                                    Schulman, Geoffrey M. Voelker, Enze Liu.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>IEEE Symposium on Security and Privacy
+                                    (Oakland), San Francisco, May 2026</em>
+                                </div>
+                                <div class="pub-links">
+                                    <a href="talks/oakland26-lost-in-translation.pdf">slides</a>
+                                    |
+                                    <a href="papers/CSAW-poster.pdf">CSAW poster</a>
+                                    |
+                                    <a href="https://support.apple.com/en-us/125884">CVE-2025-46311</a>
+                                    |
+                                    News:
+                                    <a href="https://techxplore.com/news/2026-06-verizon-apple-hidden-texting-flaw.html">TechXplore</a>,
+                                    <a href="https://today.ucsd.edu/story/from-verizon-to-apple-a-hidden-texting-flaw-has-finally-been-patched">UCSD
+                                    News</a>
+                                </div>
                             </div>
                         </div>
 
                         <!-- SIGMETRICS 2027 acceptance rate: 35/321 = 11% -->
                         <div class="pub" id="pulse-sigmetrics27">
-                            <b>Taking the Pulse: Internet Monitoring of
-                            Hospital Networks</b>
-                            <div class="pub-authors">
-                                <b>Sumanth Rao</b>, Ye Shu, Paul Chung, Seoyoung
-                                Kweon, Kartikeyan Subramanyam, Christian Dameff,
-                                Jeff Tully, Stefan Savage, Geoffrey M. Voelker.
-                            </div>
-                            <div class="pub-venue">
-                                <em>ACM SIGMETRICS, Atlanta, Georgia, July 2027</em>
-                            </div>
-                        </div>
-
-                        <div class="pub">
-                            <a href="https://bleauto.sysnet.ucsd.edu"><b>BLE
-                            Theft Auto: Evaluating the Security of Aftermarket
-                            BLE-based Automotive Remote Control Systems</b></a>
-                            <div class="pub-authors">
-                                Jerry Yu<sup>*</sup>, Yibo Wei<sup>*</sup>,
-                                <b>Sumanth Rao</b>, Mohak Vaswani, Jefferson Chien,
-                                Christian Dameff, Nishant Bhaskar, Aaron
-                                Schulman.
-                            </div>
-                            <div class="pub-venue">
-                                <em>USENIX Security, Baltimore, MD, August 2026</em>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-216-01">CVE-2026-18411</a>
-                                |
-                                News:
-                                <a href="https://www.bbc.com/news/articles/cm98x37pn9z2o">BBC</a>,
-                                <a href="https://www.wired.com/story/a-device-hidden-in-cars-across-the-us-leaves-them-vulnerable-to-hacking-and-paralysis-patch-it-now/">Wired</a>,
-                                <a href="https://www.youtube.com/watch?v=FwA3CuJxbk4">Wired video</a>
-                                (watch me hack my own car!)
-                                |
-                                <a href="https://defcon.org/html/defcon-34/dc-34-speakers.html#content_66664">DEFCON 34</a>
+                            <div class="pub-thumb"></div>
+                            <div class="pub-text">
+                                <b>Taking the Pulse: Internet Monitoring of
+                                Hospital Networks</b>
+                                <div class="pub-authors">
+                                    <b>Sumanth Rao</b>, Ye Shu, Paul Chung, Seoyoung
+                                    Kweon, Kartikeyan Subramanyam, Christian Dameff,
+                                    Jeff Tully, Stefan Savage, Geoffrey M. Voelker.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>ACM SIGMETRICS, Atlanta, Georgia, July 2027</em>
+                                </div>
                             </div>
                         </div>
 
                         <div class="pub">
-                            <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2836824"><b>Patient
-                            Care Technology Disruptions Associated With the
-                            CrowdStrike Outage</b></a>
-                            <div class="pub-authors">
-                                Jeffrey L. Tully<sup>*</sup>, <b>Sumanth Rao<sup>*</sup></b>,
-                                Isabel Straw, Rodney A. Gabriel, Chris Longhurst,
-                                Stefan Savage, Geoffrey M. Voelker, Christian J.
-                                Dameff.
+                            <div class="pub-thumb"><img src="images/pubs/ble-theft-auto.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-text">
+                                <a href="https://bleauto.sysnet.ucsd.edu"><b>BLE
+                                Theft Auto: Evaluating the Security of Aftermarket
+                                BLE-based Automotive Remote Control Systems</b></a>
+                                <div class="pub-authors">
+                                    Jerry Yu<sup>*</sup>, Yibo Wei<sup>*</sup>,
+                                    <b>Sumanth Rao</b>, Mohak Vaswani, Jefferson Chien,
+                                    Christian Dameff, Nishant Bhaskar, Aaron
+                                    Schulman.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>USENIX Security, Baltimore, MD, August 2026</em>
+                                </div>
+                                <div class="pub-links">
+                                    <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-216-01">CVE-2026-18411</a>
+                                    |
+                                    News:
+                                    <a href="https://www.bbc.com/news/articles/cm98x37pn9z2o">BBC</a>,
+                                    <a href="https://www.wired.com/story/a-device-hidden-in-cars-across-the-us-leaves-them-vulnerable-to-hacking-and-paralysis-patch-it-now/">Wired</a>,
+                                    <a href="https://www.youtube.com/watch?v=FwA3CuJxbk4">Wired video</a>
+                                    (watch me hack my own car!)
+                                    |
+                                    <a href="https://defcon.org/html/defcon-34/dc-34-speakers.html#content_66664">DEFCON 34</a>
+                                </div>
                             </div>
-                            <div class="pub-venue">
-                                <em>JAMA Network Open, July 2025</em>
-                            </div>
-                            <div class="pub-links">
-                                News:
-                                <a href="https://www.wired.com/story/at-least-750-us-hospitals-faced-disruptions-during-last-years-crowdstrike-outage-study-finds/">Wired</a>,
-                                <a href="https://www.forbes.com/sites/davidchou/2025/07/21/a-year-after-the-outage-for-healthcare-cios/">Forbes</a>
+                        </div>
+
+                        <div class="pub">
+                            <div class="pub-thumb"><img src="images/pubs/crowdstrike.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-text">
+                                <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2836824"><b>Patient
+                                Care Technology Disruptions Associated With the
+                                CrowdStrike Outage</b></a>
+                                <div class="pub-authors">
+                                    Jeffrey L. Tully<sup>*</sup>, <b>Sumanth Rao<sup>*</sup></b>,
+                                    Isabel Straw, Rodney A. Gabriel, Chris Longhurst,
+                                    Stefan Savage, Geoffrey M. Voelker, Christian J.
+                                    Dameff.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>JAMA Network Open, July 2025</em>
+                                </div>
+                                <div class="pub-links">
+                                    News:
+                                    <a href="https://www.wired.com/story/at-least-750-us-hospitals-faced-disruptions-during-last-years-crowdstrike-outage-study-finds/">Wired</a>,
+                                    <a href="https://www.forbes.com/sites/davidchou/2025/07/21/a-year-after-the-outage-for-healthcare-cios/">Forbes</a>
+                                </div>
                             </div>
                         </div>
 
                         <div id="more-pubs">
                         <div class="pub">
-                            <a href="https://kizhikevich.github.io/assets/papers/ripe_paper.pdf"><b>Rooting
-                            Out Incorrect RIPE Atlas Probe Geolocations</b></a>
-                            <div class="pub-authors">
-                                Katherine Izhikevich, Ben Du, Manda Tran,
-                                <b>Sumanth Rao</b>, Alisha Ukani, Ray Bellis,
-                                Liz Izhikevich.
-                            </div>
-                            <div class="pub-venue">
-                                <em>ACM Internet Measurement Conference (IMC),
-                                Karlsruhe, Germany, October 2026</em>
-                            </div>
-                        </div>
-
-                        <div class="pub">
-                            <a href="https://dl.acm.org/doi/10.1145/3589334.3645499"><b>Unfiltered:
-                            Measuring Cloud-based Email Filtering Bypasses</b></a>
-                            <div class="pub-authors">
-                                <b>Sumanth Rao</b>, Enze Liu, Grant Ho, Geoffrey M.
-                                Voelker, Stefan Savage.
-                            </div>
-                            <div class="pub-venue">
-                                <em>ACM Web Conference (WWW), Singapore, May 2024</em>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://youtu.be/irhftyMU9As?si=0KwXdsGxefo_r5T6">talk</a>
-                                |
-                                <a href="papers/www2024-poster.pdf">poster</a>
-                                |
-                                News:
-                                <a href="https://www.darkreading.com/cloud-security/cloud-email-filtering-bypass-attack">DarkReading</a>,
-                                <a href="https://technews.acm.org/archives.cfm?fo=2024-04-apr/apr-01-2024.html">ACM
-                                TechNews</a>,
-                                <a href="https://tldrsec.com/p/tldr-sec-224">TL;DR
-                                Sec</a>
+                            <div class="pub-thumb"><img src="images/pubs/ripe.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-text">
+                                <a href="https://kizhikevich.github.io/assets/papers/ripe_paper.pdf"><b>Rooting
+                                Out Incorrect RIPE Atlas Probe Geolocations</b></a>
+                                <div class="pub-authors">
+                                    Katherine Izhikevich, Ben Du, Manda Tran,
+                                    <b>Sumanth Rao</b>, Alisha Ukani, Ray Bellis,
+                                    Liz Izhikevich.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>ACM Internet Measurement Conference (IMC),
+                                    Karlsruhe, Germany, October 2026</em>
+                                </div>
                             </div>
                         </div>
 
                         <div class="pub">
-                            <a href="https://dl.acm.org/doi/10.1145/3618257.3624843"><b>IRRegularities
-                            in the Internet Routing Registry</b></a>
-                            <div class="pub-authors">
-                                Ben Du, Katherine Izhikevich, <b>Sumanth Rao</b>,
-                                Gautam Akiwate, Cecilia Testart, Alex C. Snoeren,
-                                and kc claffy.
-                            </div>
-                            <div class="pub-venue">
-                                <em>ACM Internet Measurement Conference (IMC),
-                                Montr&eacute;al, Canada, October 2023</em>
+                            <div class="pub-thumb"><img src="images/pubs/unfiltered.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-text">
+                                <a href="https://dl.acm.org/doi/10.1145/3589334.3645499"><b>Unfiltered:
+                                Measuring Cloud-based Email Filtering Bypasses</b></a>
+                                <div class="pub-authors">
+                                    <b>Sumanth Rao</b>, Enze Liu, Grant Ho, Geoffrey M.
+                                    Voelker, Stefan Savage.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>ACM Web Conference (WWW), Singapore, May 2024</em>
+                                </div>
+                                <div class="pub-links">
+                                    <a href="https://youtu.be/irhftyMU9As?si=0KwXdsGxefo_r5T6">talk</a>
+                                    |
+                                    <a href="papers/www2024-poster.pdf">poster</a>
+                                    |
+                                    News:
+                                    <a href="https://www.darkreading.com/cloud-security/cloud-email-filtering-bypass-attack">DarkReading</a>,
+                                    <a href="https://technews.acm.org/archives.cfm?fo=2024-04-apr/apr-01-2024.html">ACM
+                                    TechNews</a>,
+                                    <a href="https://tldrsec.com/p/tldr-sec-224">TL;DR
+                                    Sec</a>
+                                </div>
                             </div>
                         </div>
 
                         <div class="pub">
-                            <a href="https://petsymposium.org/popets/2023/popets-2023-0013.pdf"><b>No
-                            Privacy Among Spies: Assessing the Functionality and
-                            Insecurity of Consumer Android Spyware Apps</b></a>
-                            <div class="pub-authors">
-                                Enze Liu, <b>Sumanth Rao</b>, Sam Havron, Grant Ho,
-                                Stefan Savage, Geoffrey M. Voelker, and Damon McCoy.
+                            <div class="pub-thumb"><img src="images/pubs/irr.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-text">
+                                <a href="https://dl.acm.org/doi/10.1145/3618257.3624843"><b>IRRegularities
+                                in the Internet Routing Registry</b></a>
+                                <div class="pub-authors">
+                                    Ben Du, Katherine Izhikevich, <b>Sumanth Rao</b>,
+                                    Gautam Akiwate, Cecilia Testart, Alex C. Snoeren,
+                                    and kc claffy.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>ACM Internet Measurement Conference (IMC),
+                                    Montr&eacute;al, Canada, October 2023</em>
+                                </div>
                             </div>
-                            <div class="pub-venue">
-                                <em>Privacy Enhancing Technologies Symposium (PETS),
-                                Lausanne, Switzerland, July 2023</em>
-                            </div>
-                            <div class="pub-links">
-                                <a href="https://kvgo.com/ftc/PrivacyCon-March-6-2024">PrivacyCon 2024</a>
-                                |
-                                <a href="papers/popets2023-spyware-poster.pdf">poster</a>
-                                |
-                                News:
-                                <a href="https://today.ucsd.edu/story/spywarestudy2023">UC San Diego News</a>,
-                                <a href="https://www.universityofcalifornia.edu/news/what-happens-when-your-phone-spying-you">UC News</a>,
-                                <a href="https://cacm.acm.org/news/272766-spyware-lurks-in-android-smartphones/fulltext">CACM News</a>,
-                                <a href="https://techxplore.com/news/2023-03-spying.html">Tech Xplore</a>
+                        </div>
+
+                        <div class="pub">
+                            <div class="pub-thumb"><img src="images/pubs/spyware.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-text">
+                                <a href="https://petsymposium.org/popets/2023/popets-2023-0013.pdf"><b>No
+                                Privacy Among Spies: Assessing the Functionality and
+                                Insecurity of Consumer Android Spyware Apps</b></a>
+                                <div class="pub-authors">
+                                    Enze Liu, <b>Sumanth Rao</b>, Sam Havron, Grant Ho,
+                                    Stefan Savage, Geoffrey M. Voelker, and Damon McCoy.
+                                </div>
+                                <div class="pub-venue">
+                                    <em>Privacy Enhancing Technologies Symposium (PETS),
+                                    Lausanne, Switzerland, July 2023</em>
+                                </div>
+                                <div class="pub-links">
+                                    <a href="https://kvgo.com/ftc/PrivacyCon-March-6-2024">PrivacyCon 2024</a>
+                                    |
+                                    <a href="papers/popets2023-spyware-poster.pdf">poster</a>
+                                    |
+                                    News:
+                                    <a href="https://today.ucsd.edu/story/spywarestudy2023">UC San Diego News</a>,
+                                    <a href="https://www.universityofcalifornia.edu/news/what-happens-when-your-phone-spying-you">UC News</a>,
+                                    <a href="https://cacm.acm.org/news/272766-spyware-lurks-in-android-smartphones/fulltext">CACM News</a>,
+                                    <a href="https://techxplore.com/news/2023-03-spying.html">Tech Xplore</a>
+                                </div>
                             </div>
                         </div>
                         </div>
@@ -583,6 +653,14 @@
                                     });
                                 });
                                 setExpanded(location.hash === "#publications");
+                                // Thumbnail videos stay on their first frame
+                                // for visitors who ask for reduced motion
+                                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                                    document.querySelectorAll(".pub-thumb video").forEach(function (v) {
+                                        v.removeAttribute("autoplay");
+                                        v.pause();
+                                    });
+                                }
                             })();
                         </script>
 
