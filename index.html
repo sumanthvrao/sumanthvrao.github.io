@@ -179,6 +179,17 @@
                 margin-left: 6px;
                 font-size: 13.5px;
             }
+            /* In a publication, awards sit on their own line under the
+               title. Each award moves to the next line whole; it breaks
+               inside only when it is wider than the column (phones). */
+            .pub .paper-award {
+                display: block;
+                margin-left: 0;
+            }
+            .paper-award .award {
+                display: inline-block;
+                margin-right: 6px;
+            }
             .paper-award a {
                 color: inherit;
             }
@@ -247,9 +258,6 @@
                 }
                 .mobile-home-links a {
                     margin-right: 0;
-                }
-                .pub .paper-award {
-                    margin-left: 0;
                 }
             }
             @media only screen and (max-width: 576px) {
@@ -432,16 +440,16 @@
                         <div class="project-category"><h5 id="pubs-heading">Publications</h5></div>
 
                         <div class="pub">
-                            <div class="pub-thumb"><img src="images/pubs/lost-in-translation.jpg" alt="" loading="lazy"></div>
+                            <div class="pub-thumb"><img src="images/pubs/lost-in-translation.png" alt="" loading="lazy"></div>
                             <div class="pub-text">
                                 <a href="papers/rao-oakland-2026.pdf"><b>Lost in
                                 Translation: Text Message Spoofing via Email</b></a>
                                 <span class="paper-award">
-                                    <i class="fa fa-trophy" aria-hidden="true"></i><a
+                                    <span class="award"><i class="fa fa-trophy" aria-hidden="true"></i><a
                                     href="https://sp2026.ieee-security.org/awards_papers.html">Distinguished
-                                    Paper Award</a>
-                                    <i class="fa fa-trophy" aria-hidden="true"></i>Finalist,
-                                    CSAW Applied Research Competition
+                                    Paper Award</a></span>
+                                    <span class="award"><i class="fa fa-trophy" aria-hidden="true"></i>Finalist,
+                                    CSAW Applied Research Competition</span>
                                 </span>
                                 <div class="pub-authors">
                                     <b>Sumanth Rao</b>, Ye Shu, Stefan Savage, Aaron
@@ -483,7 +491,7 @@
                             </div>
                         </div>
 
-                        <div class="pub">
+                        <div class="pub" id="ble-usenix26">
                             <div class="pub-thumb"><img src="images/pubs/ble-theft-auto.jpg" alt="" loading="lazy"></div>
                             <div class="pub-text">
                                 <a href="https://bleauto.sysnet.ucsd.edu"><b>BLE
@@ -536,8 +544,8 @@
                         </div>
 
                         <div id="more-pubs">
-                        <div class="pub">
-                            <div class="pub-thumb"><img src="images/pubs/ripe.jpg" alt="" loading="lazy"></div>
+                        <div class="pub" id="ripe-imc26">
+                            <div class="pub-thumb"><img src="images/pubs/ripe.png" alt="" loading="lazy"></div>
                             <div class="pub-text">
                                 <a href="https://kizhikevich.github.io/assets/papers/ripe_paper.pdf"><b>Rooting
                                 Out Incorrect RIPE Atlas Probe Geolocations</b></a>
@@ -634,8 +642,14 @@
                                 var more = document.getElementById("more-pubs");
                                 var btn = document.querySelector(".pub-more-toggle");
                                 var heading = document.getElementById("pubs-heading");
+                                var ripe = document.getElementById("ripe-imc26");
+                                var ble = document.getElementById("ble-usenix26");
                                 function setExpanded(open) {
                                     more.hidden = !open;
+                                    // The full list is by date, so the IMC'26
+                                    // paper sits above BLE Theft Auto there
+                                    if (open) ble.parentNode.insertBefore(ripe, ble);
+                                    else more.insertBefore(ripe, more.firstChild);
                                     btn.setAttribute("aria-expanded", String(open));
                                     btn.querySelector("span").textContent = open ? "Selected publications" : "All publications";
                                     heading.textContent = open ? "All Publications" : "Selected Publications";
