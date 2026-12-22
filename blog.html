@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-45GX6K04VS"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-45GX6K04VS");
+    </script>
+
+    <title>Blog - Sumanth Rao</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="stylesheet/base.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="shortcut icon"
+      href="https://sumanthvrao.github.io/favicon.ico?"
+      type="image/x-icon"
+    />
+    <link
+      rel="icon"
+      href="https://sumanthvrao.github.io/favicon.ico?"
+      type="image/x-icon"
+    />
+
+    <!-- Minimal styling to match the main page -->
+    <style>
+      /* Muted blue links, red on hover, no underline */
+      a,
+      .blog-link-active {
+        color: #2f5d8a;
+        text-decoration: none;
+      }
+      a:hover,
+      a:focus {
+        color: #e4035c;
+        text-decoration: none;
+      }
+      .blog-page {
+        max-width: 860px;
+      }
+      .section-container {
+        padding: 0;
+        box-shadow: none;
+      }
+      .blog-window {
+        background: none;
+      }
+      .project-category {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
+      .project-category h5 {
+        margin-bottom: 6px;
+      }
+      #blog-list {
+        margin-top: 0;
+      }
+      #blog-list p {
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      #blog-list .update,
+      .blog-content time {
+        font-size: 13.5px;
+        color: #555;
+      }
+      .blog-content {
+        margin-top: 24px;
+        line-height: 1.5;
+      }
+      .blog-content h1 {
+        margin-bottom: 2px;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .blog-content h2 {
+        margin-top: 22px;
+        margin-bottom: 6px;
+        font-size: 20px;
+      }
+      .blog-content h3 {
+        margin-top: 16px;
+        margin-bottom: 4px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .blog-content code {
+        color: #333;
+      }
+      .blog-content pre {
+        padding: 10px 12px;
+        font-size: 13px;
+        background: #f7f7f7;
+      }
+      .back-link {
+        display: inline-block;
+        margin: 24px 0 12px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="top"></div>
+    <div class="container fluid header-link">
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" id="owner_name">
+          <div>
+            <a href="index.html">Sumanth Rao</a>
+          </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
+          <div id="sections">
+            <a href="index.html#publications">Publications</a>
+            |
+            <a href="index.html#talks">Talks</a>
+            |
+            <a href="index.html#service">Service</a>
+            |
+            <a href="index.html#teaching-mentoring">Teaching</a>
+            |
+            <a href="blog.html">Blog</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 blog-page">
+          <div class="section-container">
+            <div class="project-category"><h5>Blog Posts</h5></div>
+            <div class="project-links" id="blog-list">
+              <p>
+                <a
+                  href="#zeek-home-network"
+                  data-blog-id="zeek-home-network"
+                  data-blog-title="Zeek Home Network Monitoring"
+                  data-blog-path="blog/zeek-home-network.html"
+                  >Zeek Home Network Monitoring</a
+                >
+                <br />
+                <span class="update">Dec 29, 2025</span>
+              </p>
+              <!-- <p>
+                <a
+                  href="#zmap"
+                  data-blog-id="zmap"
+                  data-blog-title="(WIP) Launching ZMap Scans in Parallel"
+                  data-blog-path="blog/zmap.html"
+                  >(WIP) Launching ZMap Scans in Parallel</a
+                >
+                <br />
+                <span class="update">May 17, 2025</span>
+              </p> -->
+            </div>
+          </div>
+
+          <div class="section-container blog-window">
+            <div id="blog-content" class="blog-content">
+              <p>Select a post to load.</p>
+            </div>
+          </div>
+
+          <a class="back-link" href="index.html">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const blogLinks = document.querySelectorAll(
+          "#blog-list a[data-blog-path]"
+        );
+        const blogContent = document.getElementById("blog-content");
+
+        if (!blogLinks.length || !blogContent) {
+          return;
+        }
+
+        function setActive(link) {
+          blogLinks.forEach((item) => item.classList.remove("blog-link-active"));
+          link.classList.add("blog-link-active");
+        }
+
+        async function loadBlog(path, title) {
+          blogContent.innerHTML = "<p>Loading...</p>";
+
+          try {
+            const response = await fetch(path, { cache: "no-cache" });
+            if (!response.ok) {
+              throw new Error("Failed to load blog content");
+            }
+
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const article = doc.querySelector("article") || doc.body;
+
+            if (!article) {
+              throw new Error("Blog content not found");
+            }
+
+            blogContent.innerHTML = article.innerHTML;
+            if (title) {
+              document.title = title + " - Sumanth Rao";
+            }
+          } catch (error) {
+            blogContent.innerHTML =
+              "<p>Could not load this post. Please try again later.</p>";
+          }
+        }
+
+        blogLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const path = link.getAttribute("data-blog-path");
+            const title = link.getAttribute("data-blog-title");
+            setActive(link);
+            loadBlog(path, title);
+            window.location.hash = link.getAttribute("data-blog-id") || "";
+          });
+        });
+
+        const initialId = window.location.hash.replace("#", "");
+        const initialLink =
+          (initialId &&
+            document.querySelector(
+              '#blog-list a[data-blog-id="' + initialId + '"]'
+            )) ||
+          blogLinks[0];
+
+        if (initialLink) {
+          setActive(initialLink);
+          loadBlog(
+            initialLink.getAttribute("data-blog-path"),
+            initialLink.getAttribute("data-blog-title")
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>

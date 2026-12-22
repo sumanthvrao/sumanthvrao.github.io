@@ -1,0 +1,836 @@
+body {
+  /*font-family: 'Helvetica Neue', 'Source Sans Pro', 'Open Sans',Helvetica,Arial,sans-serif;*/
+  font-family:
+    "Avenir Next", Avenir, "Helvetica Neue", "Segoe UI", "Gill Sans",
+    Arial, sans-serif;
+  font-feature-settings: "kern";
+  font-kerning: normal;
+}
+
+img {
+  margin-bottom: 15px;
+}
+
+a {
+  color: #1155cc;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #e4035c;
+}
+
+/* Header, nav, and sidebar links keep their own (non-blue) treatment */
+#owner_name a,
+#sections a,
+#personal-links a,
+.mobile-home-links a {
+  color: #000;
+  text-decoration: none;
+}
+
+#owner_name a:hover,
+#sections a:hover,
+#personal-links a:hover,
+.mobile-home-links a:hover {
+  color: #e4035c;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+.update {
+  font-size: 65%;
+}
+
+.container {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#buttons {
+  font-size: 19px;
+}
+
+.current-tag {
+  margin-left: 5px;
+  padding: 2px 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+  color: #000000;
+  border-radius: 7px;
+  border: 5px solid #007bff9e;
+}
+
+.project-row {
+  font-size: 15px;
+}
+
+.project-img {
+  max-width: 80%;
+  height: auto;
+}
+
+.project-img.embargo-img {
+  max-width: 70%;
+}
+
+.project-display {
+  margin-left: 5px;
+  border: none;
+  outline: none;
+  padding: 5px 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+  background: #007bff52;
+  border-radius: 7px;
+}
+
+.project-display:hover {
+  color: white;
+  cursor: pointer;
+}
+
+.project-display:focus {
+  color: white;
+  cursor: pointer;
+  background: #0037ff52;
+}
+
+.project-category h5 {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #e4035c;
+}
+
+.page table#edu-table td {
+  padding-left: 0px;
+  padding-right: 20px;
+}
+
+.section-container {
+  box-shadow:
+    0 2px 6px 0 rgba(22, 142, 228, 0.16),
+    0 2px 10px 0 rgba(0, 0, 0, 0.12);
+  padding: 12px 20px;
+}
+
+h4.project-title {
+  color: black;
+}
+
+#owner_name {
+  text-align: left;
+  font-size: 30px;
+  padding-left: 25px;
+}
+
+.header-link {
+  text-align: right;
+  margin-bottom: 15px;
+  color: #000000;
+}
+
+.header-link > .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#left-container {
+  text-align: center;
+}
+
+#left-container .desktop-only {
+  text-align: left;
+}
+
+/*
+ * Homepage portrait controls (desktop)
+ *
+ * These are the values to fine-tune:
+ *   --headshot-width:         image size
+ *   --headshot-offset-x:      horizontal position (+ moves right)
+ *   --headshot-radius:        corner roundness (50% makes it circular)
+ *   --headshot-border-width:  border thickness
+ *   --headshot-border-color:  border color
+ *   --headshot-shadow:        softness/depth around the image
+ */
+#left-container {
+  --headshot-width: 180px;
+  --headshot-offset-x: 10px;
+  --headshot-radius: 14px;
+  --headshot-border-width: 1px;
+  --headshot-border-color: rgba(0, 0, 0, 0.12);
+  --headshot-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
+}
+
+#sections {
+  text-align: right;
+  color: #000000;
+  font-size: 17px;
+}
+
+.landing-description {
+  font-size: 15px;
+}
+
+/* Nudge the intro paragraphs right so they line up with the section
+   headings below (which sit ~10px in due to their nested container).
+   Increase this value to push the intro text further right. */
+.landing-description > p {
+  padding-left: 10px;
+}
+
+/* Links that should read as plain text, not blue hyperlinks */
+.plain-link {
+  color: #000;
+  text-decoration: none;
+}
+
+.plain-link:hover {
+  color: #e4035c;
+}
+
+#personal-links {
+  font-size: 13px;
+  margin-top: 5px;
+  text-align: left;
+}
+
+#personal-links .email-row {
+  font-size: 16.5px;
+  margin-bottom: 6px;
+}
+
+#personal-links .pgp-inline {
+  margin-left: 5px;
+  font-size: 12.5px;
+  opacity: 0.75;
+}
+
+#personal-links .pgp-inline a {
+  border-bottom: none;
+  color: #555;
+}
+
+#personal-links .pgp-inline a:hover {
+  color: #e4035c;
+}
+
+#personal-links .profile-links {
+  font-size: 15px;
+}
+
+#personal-links .profile-links a {
+  margin-right: 10px;
+}
+
+#headshot {
+  display: block;
+  margin-left: var(--headshot-offset-x);
+  margin-right: auto;
+  width: var(--headshot-width);
+  height: auto;
+  border: var(--headshot-border-width) solid var(--headshot-border-color);
+  border-radius: var(--headshot-radius);
+  box-shadow: var(--headshot-shadow);
+}
+
+#personal-links a {
+  display: inline-block;
+  border-bottom: 1px solid #e4035c;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+#personal-links a {
+  display: inline-block;
+  border-bottom: 1px solid #e4035c;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+#research-openings {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+#teaching {
+  margin-top: 0;
+  font-size: inherit;
+}
+
+#misc {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.sidebar-indent {
+  padding-left: 10px;
+  margin-top: 4px;
+}
+
+#page-outline {
+  margin-top: 18px;
+  font-size: 13px;
+  text-align: left;
+}
+
+#page-outline .outline-list {
+  list-style: none;
+  padding-left: 10px;
+  margin-top: 4px;
+  margin-bottom: 0;
+  line-height: 1.65;
+}
+
+#page-outline .outline-list li a {
+  color: #0b57d0;
+  text-decoration: none;
+  border-bottom: 1px dotted #9bbcf0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#page-outline .outline-list li a:hover {
+  color: #e4035c;
+  border-bottom-color: #e4035c;
+}
+
+#education {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+#awards-honors {
+  margin-top: 0;
+  font-size: inherit;
+}
+
+#service {
+  margin-top: 0;
+  font-size: inherit;
+}
+
+/* Two-column layout (Awards/Service in Row 1, Talks/Teaching in Row 2) */
+.middle-two-column-section {
+  margin-top: 10px;
+}
+
+.two-column-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 801px) {
+  .two-column-row > .col-left {
+    padding-right: 25px;
+    border-right: 1px solid rgba(228, 3, 92, 0.35);
+    transition: border-color 0.25s ease;
+  }
+
+  .two-column-row > .col-right {
+    padding-left: 25px;
+  }
+
+  .two-column-row:hover > .col-left {
+    border-right-color: #e4035c;
+  }
+}
+
+@media (max-width: 800px) {
+  .two-column-row > .col-left {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .two-column-row > .col-right {
+    padding-left: 0;
+  }
+}
+
+#online {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+#photo-blurb {
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+.card-block {
+  font-size: 14px;
+}
+
+.card-title {
+  font-size: 15px;
+}
+
+.project-description {
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+.project-links {
+  margin-top: 11px;
+  font-size: 15px;
+}
+
+.paper-award {
+  font-size: 15px;
+  font-weight: 600;
+  color: #a67c00;
+}
+
+.industry-logo-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.industry-logo {
+  max-height: 54px;
+  width: auto;
+  margin-bottom: 0;
+}
+
+.tabbed {
+  margin-left: 1.5em;
+}
+
+.paper-award .fa {
+  margin-right: 4px;
+  color: #e6a800;
+}
+
+.blog-window {
+  background: #f7f7f7;
+}
+
+.blog-content {
+  font-size: 15px;
+}
+
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-link-active {
+  color: #e4035c;
+}
+
+.floating-arrow {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f7f7f7;
+  border: 1px solid #d9d9d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  color: #000000;
+  text-decoration: none;
+  box-shadow:
+    0 2px 6px 0 rgba(22, 142, 228, 0.16),
+    0 2px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+.floating-arrow:hover {
+  color: #e4035c;
+}
+
+.mobile-home-shell {
+  display: none;
+}
+
+body {
+  padding-top: 54px;
+}
+
+.portfolio-item {
+  margin-bottom: 30px;
+}
+
+.pagination {
+  margin-bottom: 30px;
+}
+
+.other_info {
+  color: #355ab7;
+}
+
+.links {
+  text-align: left;
+}
+
+#sign {
+  text-align: center;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 10px;
+}
+
+#updates {
+  margin-top: 15px;
+  font-size: 14.5px;
+}
+
+#updates .list-group-item {
+  padding: 8px;
+}
+
+.blog-img {
+  width: 30%;
+}
+
+.video {
+  margin-top: 15px;
+}
+
+.courses {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+#photo-credit {
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1240px;
+  }
+
+  .risc-container {
+    max-width: 948px;
+  }
+}
+
+@media only screen and (min-width: 800px) {
+  body {
+    padding-top: 56px;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 800px) {
+  body {
+    padding-top: 24px;
+    color: #111111;
+    line-height: 1.45;
+  }
+
+  .container {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .header-link {
+    margin-bottom: 18px;
+  }
+
+  .header-link > .row {
+    display: block;
+  }
+
+  #owner_name {
+    text-align: left;
+    font-size: 25px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    padding-left: 15px;
+  }
+
+  #headshot {
+    margin-bottom: 5px;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-home-shell {
+    display: block;
+    padding: 0 20px;
+    margin-bottom: 20px;
+  }
+
+  .mobile-home-card {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 18px 0 16px;
+    border-top: 1px solid #dedede;
+    border-bottom: 1px solid #dedede;
+  }
+
+  .mobile-home-intro {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .mobile-home-intro img {
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 50%;
+  }
+
+  .mobile-home-name {
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 500;
+  }
+
+  .mobile-home-role,
+  .mobile-home-place {
+    font-size: 14px;
+    color: #454545;
+  }
+
+  .mobile-home-card p {
+    margin-bottom: 14px;
+    font-size: 15.5px;
+  }
+
+  .mobile-home-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .mobile-home-links a {
+    padding: 4px 0;
+    margin-right: 10px;
+    border-bottom: 1px solid #e4035c;
+    line-height: 1.1;
+  }
+
+  #left-container {
+    display: none;
+  }
+
+  #landing-description {
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+
+  #personal-links {
+    text-align: left;
+    margin-bottom: 5px;
+  }
+
+  #photo-credit {
+    text-align: center;
+    font-size: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  #travels {
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  #sections {
+    font-size: 15px;
+    text-align: center;
+  }
+
+  #sections a {
+    display: inline-block;
+    padding: 4px 3px;
+  }
+
+  .landing-description {
+    margin: 0;
+    font-size: 15.5px;
+  }
+
+  .landing-description > p:first-child {
+    margin-top: 2px;
+  }
+
+  #projects {
+    margin-top: 22px;
+  }
+
+  #projects.container,
+  .landing-description .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body > #projects.container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .project-category {
+    margin-top: 22px;
+    padding-top: 6px;
+    border-top: 1px solid #dedede;
+  }
+
+  .project-category h5 {
+    margin-bottom: 12px;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .project-row {
+    display: block;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 0 20px;
+    font-size: 14.5px;
+  }
+
+  .project-row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .project-row > [class*="col-"]:first-child {
+    float: right;
+    width: 58px;
+    margin-left: 14px;
+  }
+
+  .industry-row > [class*="col-"]:first-child {
+    float: left;
+    width: 36px;
+    margin-left: 0;
+    margin-right: 12px;
+  }
+
+  .industry-logo {
+    max-height: 34px;
+  }
+
+  .industry-row {
+    padding-bottom: 15px;
+  }
+
+  .industry-row .project-title a {
+    display: inline-block;
+    margin-bottom: 2px;
+    font-size: 15px;
+  }
+
+  .mobile-education-section {
+    margin-top: 2px;
+  }
+
+  .mobile-education-item {
+    margin-bottom: 15px;
+    font-size: 14.5px;
+    line-height: 1.42;
+  }
+
+  .mobile-education-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .project-img,
+  .project-img.embargo-img {
+    max-width: 58px;
+    max-height: 58px;
+    object-fit: contain;
+    margin: 2px 0 8px auto;
+  }
+
+  .project-title {
+    line-height: 1.42;
+  }
+
+  .project-description,
+  .project-links,
+  .paper-award {
+    font-size: 12px;
+  }
+
+  .paper-award {
+    display: inline-block;
+    margin-top: 3px;
+  }
+
+  #misc,
+  #awards-honors,
+  #service,
+  #talks,
+  #teaching {
+    font-size: 14.5px;
+  }
+
+  #sign {
+    padding-left: 20px;
+    padding-right: 20px;
+    line-height: 1.35;
+  }
+
+  .floating-arrow {
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .video {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  #sections {
+    font-size: 13px;
+  }
+
+  .video {
+    display: none;
+  }
+
+  #risc-logo {
+    width: 50%;
+  }
+}
+
+
+/* Finalist note shown beside a paper's award badge */
+.paper-finalist {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* Full-width stacked middle sections (Awards / Invited Talks / Service) */
+.stacked-section {
+  margin-top: 8px;
+}

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="utf-8">
+    <head>
+         <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-45GX6K04VS"></script>
+        <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-45GX6K04VS');
+        </script>
+
+        <title> Sumanth Rao </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <link href="stylesheet/base.css" rel="stylesheet">
+
+        <link rel="shortcut icon"
+        href="https://sumanthvrao.github.io/favicon.ico?" type="image/x-icon">
+        <link rel="icon" href="https://sumanthvrao.github.io/favicon.ico?"
+        type="image/x-icon">
+
+        <!-- Small additions only; inherits all fonts from base.css.
+             Minimal variant: plain black links, no boxes, borders,
+             shadows or accent colors. -->
+        <style>
+            /* Plain black links that turn red on hover */
+            a,
+            #personal-links .pgp-inline a {
+                color: #000;
+                text-decoration: none;
+            }
+            a:hover,
+            a:focus {
+                color: #e4035c;
+                text-decoration: none;
+            }
+            /* Muted blue for links in the bio and CV sections; kept
+               low-specificity so a:hover and .plain-link still win */
+            section a,
+            :where(.landing-description > p) a {
+                color: #2f5d8a;
+            }
+            #left-container {
+                --headshot-border-width: 0;
+                --headshot-shadow: none;
+            }
+            .profile-links {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0 14px;
+                margin-top: 6px;
+            }
+            #personal-links .profile-links a {
+                margin-right: 0;
+                font-size: 21px;
+                line-height: 1;
+                border-bottom: none;
+                transition: color 0.15s;
+            }
+            .education-item {
+                margin-bottom: 10px;
+            }
+            .sidebar-education {
+                text-align: left;
+                margin: 16px 0 18px;
+            }
+            .sidebar-education .education-item {
+                font-size: 13px;
+                line-height: 1.3;
+                margin-bottom: 8px;
+            }
+            .sidebar-education .education-item:last-child {
+                margin-bottom: 0;
+            }
+            .sidebar-education .education-item em {
+                color: #555;
+            }
+            .landing-description > p {
+                padding-left: 0;
+            }
+            .job-market-banner {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                width: fit-content;
+                max-width: 100%;
+                box-sizing: border-box;
+                margin: 18px auto 8px;
+                padding: 11px 14px;
+                background: #f7f7f7;
+                border: 1px solid #dedede;
+                border-left: 3px solid #e4035c;
+                border-radius: 7px;
+                box-shadow: 0 2px 6px rgba(22, 142, 228, 0.10);
+                font-size: 15px;
+                line-height: 1.45;
+            }
+            .job-market-banner .cv-links {
+                display: flex;
+                flex: 0 0 auto;
+                gap: 6px;
+            }
+            .job-market-banner .cv-button {
+                padding: 2px 9px;
+                color: #333;
+                background: #fff;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 13.5px;
+                letter-spacing: 0.02em;
+                text-decoration: none;
+                transition: border-color 0.15s, color 0.15s;
+            }
+            .job-market-banner .cv-button:hover,
+            .job-market-banner .cv-button:focus {
+                color: #e4035c;
+                background: #fff;
+                border-color: #e4035c;
+                text-decoration: none;
+            }
+            .project-category {
+                margin-top: 20px;
+                padding-top: 0;
+                border-top: none;
+            }
+            .project-category h5 {
+                margin-bottom: 6px;
+            }
+            /* Publication entries: year rail hangs in the left gutter on
+               desktop so paper content stays flush with the section heading */
+            .pub-year-group {
+                display: flex;
+                align-items: stretch;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+            @media only screen and (min-width: 992px) {
+                .pub-year-group {
+                    margin-left: -61px;
+                }
+            }
+            .pub-year {
+                flex: 0 0 38px;
+                padding-top: 2px;
+                font-size: 14px;
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
+                color: #000;
+                text-align: right;
+                line-height: 1.4;
+                transition: color 0.15s;
+            }
+            .pub-year-items {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                padding-left: 12px;
+                border-left: 1px solid #ccc;
+                transition: border-color 0.15s;
+            }
+            .pub-year-group:hover .pub-year {
+                color: #e4035c;
+            }
+            .pub-year-group:hover .pub-year-items {
+                border-left-color: #e4035c;
+            }
+            .pub {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin-bottom: 0;
+                line-height: 1.4;
+            }
+            .pub[hidden] {
+                display: none;
+            }
+            .pub-text {
+                flex: 1;
+                min-width: 0;
+            }
+            /* A fixed box, so nothing shifts while media loads. The picture
+               is never cropped (add class "cover" to fill the box instead),
+               and it is not clickable: no lightbox, no video controls. */
+            .pub-thumb {
+                flex: 0 0 160px;
+                height: 120px;
+            }
+            .pub-thumb:empty {
+                height: auto;
+            }
+            .pub-thumb img,
+            .pub-thumb video {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                pointer-events: none;
+                user-select: none;
+            }
+            .pub-thumb.cover img,
+            .pub-thumb.cover video {
+                object-fit: cover;
+            }
+            .pub-thumb video::-webkit-media-controls-start-playback-button {
+                display: none !important;
+            }
+            .pub-authors,
+            .pub-venue,
+            .pub-links {
+                font-size: 13.5px;
+            }
+            .pub .paper-award,
+            .cv-list .paper-award {
+                margin-left: 6px;
+                font-size: 13.5px;
+            }
+            /* In a publication, awards sit on their own line under the
+               title. Each award moves to the next line whole; it breaks
+               inside only when it is wider than the column (phones). */
+            .pub .paper-award {
+                display: block;
+                margin-left: 0;
+            }
+            .paper-award .award {
+                display: inline-block;
+                margin-right: 6px;
+            }
+            .paper-award a {
+                color: inherit;
+            }
+            .paper-award a:hover,
+            .paper-award a:focus {
+                color: #e4035c;
+            }
+            /* Plain-text toggle styled like the section links */
+            .pub-more-toggle {
+                margin: 0 0 12px;
+                padding: 0;
+                color: #2f5d8a;
+                background: none;
+                border: none;
+                font: inherit;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .pub-more-toggle .fa {
+                margin-right: 4px;
+            }
+            .pub-more-toggle:hover,
+            .pub-more-toggle:focus {
+                color: #e4035c;
+            }
+            .pub-note {
+                margin: 0;
+                font-size: 12.5px;
+                color: #555;
+            }
+            .cv-list {
+                list-style: none;
+                padding-left: 0;
+                margin-bottom: 0;
+                line-height: 1.4;
+            }
+            .cv-list li {
+                margin-bottom: 4px;
+            }
+            /* ↳ markers (matches the sidebar), wrapped lines indented */
+            .cv-list.bulleted li {
+                position: relative;
+                padding-left: 18px;
+            }
+            .cv-list.bulleted li::before {
+                content: "\21B3";
+                position: absolute;
+                left: 0;
+                color: #999;
+            }
+            #sign {
+                margin-top: 24px;
+                margin-bottom: 12px;
+            }
+            @media only screen and (max-width: 800px) {
+                .job-market-banner {
+                    align-items: flex-start;
+                    flex-wrap: wrap;
+                    padding: 10px 12px;
+                    font-size: 14.5px;
+                }
+                .mobile-home-card {
+                    padding: 0;
+                    border-top: none;
+                    border-bottom: none;
+                }
+                .mobile-home-links a {
+                    margin-right: 0;
+                }
+            }
+            @media only screen and (max-width: 576px) {
+                .pub-year-group {
+                    flex-direction: column;
+                    gap: 6px;
+                }
+                .pub-year {
+                    flex: none;
+                    padding-top: 0;
+                    text-align: left;
+                }
+                .pub-year-items {
+                    padding-left: 12px;
+                }
+                .pub {
+                    gap: 12px;
+                }
+                .pub-thumb {
+                    flex-basis: 96px;
+                    height: 72px;
+                }
+            }
+        </style>
+    </head>
+
+
+    <body>
+        <div class="container fluid header-link">
+            <div class="row">
+                 <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4"
+                 id="owner_name">
+                    <div>
+                        <a href="index.html">Sumanth Rao</a>
+                    </div>
+                 </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
+                    <div id="sections">
+                        <a href="#publications">Publications</a>
+                        |
+                        <a href="#talks">Talks</a>
+                        |
+                        <a href="#service">Service</a>
+                        |
+                        <a href="#teaching-mentoring">Teaching</a>
+                        |
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-home-shell">
+            <div class="mobile-home-card">
+                <div class="mobile-home-intro">
+                    <img src="images/svrao.jpg" alt="Bust outside CSE building at UCSD">
+                    <div>
+                        <div class="mobile-home-name">Sumanth Rao</div>
+                        <div class="mobile-home-role">Ph.D. candidate, Computer Science</div>
+                        <div class="mobile-home-place">UC San Diego</div>
+                    </div>
+                </div>
+                <div class="mobile-home-links">
+                    <a href="mailto:svrao@ucsd.edu">Email</a>
+                    |
+                    <a href="https://scholar.google.com/citations?user=BuM8tBgAAAAJ&hl=en">Scholar</a>
+                    |
+                    <a href="https://www.linkedin.com/in/sumanthvrao" target="_blank">LinkedIn</a>
+                    |
+                    <a href="https://github.com/sumanthvrao" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-3"
+                id="left-container">
+                    <img id="headshot" src="images/svrao.jpg" class="img-fluid"
+                    alt="Bust outside CSE building at UCSD">
+
+                    <div id="personal-links">
+                        <div class="email-row">
+                            Email: <a
+                            href="mailto:svrao@ucsd.edu">svrao@ucsd.edu</a>
+                            <span class="pgp-inline">
+                                | <a href="keys/pubpgp.txt" target="_blank"><i
+                                class="fa fa-key"></i> PGP</a>
+                            </span>
+                        </div>
+                        <div class="profile-links">
+                            <a href="https://scholar.google.com/citations?user=BuM8tBgAAAAJ&hl=en"
+                            title="Google Scholar" aria-label="Google Scholar"><i
+                            class="ai ai-google-scholar" aria-hidden="true"></i></a>
+                            <a href="https://www.linkedin.com/in/sumanthvrao" target="_blank"
+                            title="LinkedIn" aria-label="LinkedIn"><i
+                            class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+                            <a href="https://github.com/sumanthvrao" target="_blank"
+                            title="GitHub" aria-label="GitHub"><i
+                            class="fa fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div id="education" class="sidebar-education">
+                        <div class="education-item">
+                            <b>Ph.D. in Computer Science</b>,
+                            <br>
+                            2021 - 2027 (expected)
+                            <br>
+                            <em>University of California, San Diego</em>
+                        </div>
+                        <div class="education-item">
+                            <b>B.S. in Computer Science</b>,
+                            <br>
+                            2016 - 2020
+                            <br>
+                            <em>PES University, Bengaluru</em>
+                        </div>
+                    </div>
+
+                    <div id="misc" class="desktop-only">
+                        <b>More personal:</b>
+                        <div class="sidebar-indent">
+                            <div>&#8627; <a href="gallery/index.html"
+                            target="_blank">Photos taken across the US</a></div>
+                            <div>&#8627; <a href="https://www.youtube.com/watch?v=6EqmrloOkiQ&amp;list=PLrSWf-X1MTC4ZLZm66YhxnPLKWHg-uOdS"
+                            target="_blank">CSE Band performance</a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="landing-description col-xs-12 col-sm-12 col-md-8
+                col-lg-9">
+
+                    <p>
+                        I am a PhD candidate in the <a
+                        href="https://cse.ucsd.edu/" class="plain-link">CSE Department</a> at <a
+                        href="https://www.ucsd.edu/" class="plain-link">UC San Diego</a>, part of the <a
+                        href="https://sysnet.ucsd.edu/">Sysnet</a> and <a
+                        href="https://www.sysnet.ucsd.edu/cryptosec/">CryptoSec</a>
+                        groups. I'm fortunate to be advised by <a
+                        href="https://cseweb.ucsd.edu/~savage/">Stefan
+                        Savage</a> and <a
+                        href="https://cseweb.ucsd.edu/~voelker/">Geoff
+                        Voelker</a> (+ unofficially, <a
+                        href="https://cseweb.ucsd.edu/~schulman/">Aaron
+                        Schulman</a>).
+                    </p>
+
+                    <p>
+                        I study the security and availability of real-world,
+                        Internet-connected systems through empirical
+                        measurement. My core research focuses on email and
+                        messaging security
+                        (<a href="papers/rao-oakland-2026.pdf">Oakland'26</a>,
+                        <a href="https://dl.acm.org/doi/10.1145/3589334.3645499">WWW'24</a>)
+                        and hospital network availability
+                        (<a href="#pulse-sigmetrics27">SIGMETRICS'27</a>,
+                        <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2836824">JAMA'25</a>),
+                        and I've collaborated on automotive security
+                        (<a href="https://cseweb.ucsd.edu/~schulman/docs/sec26-bletheftauto.pdf">USENIX Security'26</a>),
+                        Internet measurement
+                        (<a href="https://kizhikevich.github.io/assets/papers/ripe_paper.pdf">IMC'26</a>,
+                        <a href="https://dl.acm.org/doi/10.1145/3618257.3624843">IMC'23</a>),
+                        and mobile spyware
+                        (<a href="https://petsymposium.org/popets/2023/popets-2023-0013.pdf">PETS'23</a>).
+                        My work has led to security fixes across Apple, Google,
+                        and major US carriers, and has been featured in BBC,
+                        Wired, and other outlets. I spent summers doing
+                        security research at Google and Corelight. My hometown
+                        is Bangalore (ಬೆಂಗಳೂರು), India.
+                    </p>
+
+                    <aside class="job-market-banner"
+                    aria-label="Job market announcement">
+                    <span>I am on the 2026-27 job market, seeking <b>industry research positions and postdocs</b>.</span>
+                    <span class="cv-links">
+                        <a class="cv-button" href="/cv/sumanthrao_cv.pdf">CV</a>
+                    </span>
+                    </aside>
+
+                    <!-- Publications -->
+                    <section id="publications">
+                        <!-- Thumbnails live in images/pubs/. To change one, run
+                             images/pubs/thumb.sh <new image or video> <name>
+                             e.g. images/pubs/thumb.sh ~/Downloads/car.mov ble-theft-auto 0:12 6
+                             It replaces images/pubs/<name>.* and prints the
+                             pub-thumb line to use (only needed when switching
+                             between an image and a video). An empty pub-thumb
+                             div keeps a paper's text aligned with no picture. -->
+                        <div class="project-category"><h5 id="pubs-heading">Publications</h5></div>
+
+                        <!-- SIGMETRICS 2027 acceptance rate: 35/321 = 11% -->
+                        <div class="pub-year-group">
+                            <div class="pub-year">2027</div>
+                            <div class="pub-year-items">
+                                <div class="pub" id="pulse-sigmetrics27">
+                                    <div class="pub-text">
+                                        <b>Taking the Pulse: Internet Monitoring of
+                                        Hospital Networks</b>
+                                        <div class="pub-authors">
+                                            <b>Sumanth Rao</b>, Ye Shu, Paul Chung, Seoyoung
+                                            Kweon, Kartikeyan Subramanyam, Christian Dameff,
+                                            Jeff Tully, Stefan Savage, Geoffrey M. Voelker.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>Proceedings of the ACM on Measurement and
+                                            Analysis of Computing Systems (SIGMETRICS '27)</em>
+                                            (Paper forthcoming)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pub-year-group">
+                            <div class="pub-year">2026</div>
+                            <div class="pub-year-items">
+                                <div class="pub">
+                                    <div class="pub-thumb"><img src="images/pubs/lost-in-translation.png" alt="" loading="lazy"></div>
+                                    <div class="pub-text">
+                                        <a href="papers/rao-oakland-2026.pdf"><b>Lost in
+                                        Translation: Text Message Spoofing via Email</b></a>
+                                        <span class="paper-award">
+                                            <span class="award"><i class="fa fa-trophy" aria-hidden="true"></i><a
+                                            href="https://sp2026.ieee-security.org/awards_papers.html">Distinguished
+                                            Paper Award</a></span>
+                                            <span class="award"><i class="fa fa-trophy" aria-hidden="true"></i>Finalist,
+                                            CSAW Applied Research Competition</span>
+                                        </span>
+                                        <div class="pub-authors">
+                                            <b>Sumanth Rao</b>, Ye Shu, Stefan Savage, Aaron
+                                            Schulman, Geoffrey M. Voelker, Enze Liu.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>Proceedings of the 47th IEEE Symposium on
+                                            Security and Privacy (Oakland '26)</em>
+                                        </div>
+                                        <div class="pub-links">
+                                            <a href="talks/oakland26-lost-in-translation.pdf">slides</a>
+                                            |
+                                            <a href="papers/CSAW-poster.pdf">CSAW poster</a>
+                                            |
+                                            <a href="https://support.apple.com/en-us/125884">CVE-2025-46311</a>
+                                            |
+                                            News:
+                                            <a href="https://techxplore.com/news/2026-06-verizon-apple-hidden-texting-flaw.html">TechXplore</a>,
+                                            <a href="https://today.ucsd.edu/story/from-verizon-to-apple-a-hidden-texting-flaw-has-finally-been-patched">UCSD
+                                            News</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pub" id="ble-usenix26">
+                                    <div class="pub-thumb"><img src="images/pubs/ble-theft-auto.jpg" alt="" loading="lazy"></div>
+                                    <div class="pub-text">
+                                        <a href="https://bleauto.sysnet.ucsd.edu"><b>BLE
+                                        Theft Auto: Evaluating the Security of Aftermarket
+                                        BLE-based Automotive Remote Control Systems</b></a>
+                                        <div class="pub-authors">
+                                            Jerry Yu<sup>*</sup>, Yibo Wei<sup>*</sup>,
+                                            <b>Sumanth Rao</b>, Mohak Vaswani, Jefferson Chien,
+                                            Christian Dameff, Nishant Bhaskar, Aaron
+                                            Schulman.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>Proceedings of the 35th USENIX Security
+                                            Symposium (USENIX Security '26)</em>
+                                        </div>
+                                        <div class="pub-links">
+                                            <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-216-01">CVE-2026-18411</a>
+                                            |
+                                            News:
+                                            <a href="https://www.bbc.com/news/articles/cm98x37pn9z2o">BBC</a>,
+                                            <a href="https://www.wired.com/story/a-device-hidden-in-cars-across-the-us-leaves-them-vulnerable-to-hacking-and-paralysis-patch-it-now/">Wired</a>,
+                                            <a href="https://www.youtube.com/watch?v=FwA3CuJxbk4">Wired video</a>
+                                            (watch me hack my own car!)
+                                            |
+                                            <a href="https://defcon.org/html/defcon-34/dc-34-speakers.html#content_66664">DEFCON 34</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pub" id="ripe-imc26">
+                                    <div class="pub-thumb"><img src="images/pubs/ripe.png" alt="" loading="lazy"></div>
+                                    <div class="pub-text">
+                                        <a href="https://kizhikevich.github.io/assets/papers/ripe_paper.pdf"><b>Rooting
+                                        Out Incorrect RIPE Atlas Probe Geolocations</b></a>
+                                        <div class="pub-authors">
+                                            Katherine Izhikevich, Ben Du, Manda Tran,
+                                            <b>Sumanth Rao</b>, Alisha Ukani, Ray Bellis,
+                                            Liz Izhikevich.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>Proceedings of the 2026 ACM Internet
+                                            Measurement Conference (IMC '26)</em>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="more-pubs">
+                        <div class="pub-year-group">
+                            <div class="pub-year">2025</div>
+                            <div class="pub-year-items">
+                                <div class="pub">
+                                    <div class="pub-thumb"><img src="images/pubs/crowdstrike.jpg" alt="" loading="lazy"></div>
+                                    <div class="pub-text">
+                                        <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2836824"><b>Patient
+                                        Care Technology Disruptions Associated With the
+                                        CrowdStrike Outage</b></a>
+                                        <div class="pub-authors">
+                                            Jeffrey L. Tully<sup>*</sup>, <b>Sumanth Rao<sup>*</sup></b>,
+                                            Isabel Straw, Rodney A. Gabriel, Chris Longhurst,
+                                            Stefan Savage, Geoffrey M. Voelker, Christian J.
+                                            Dameff.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>JAMA Network Open, 2025</em>
+                                        </div>
+                                        <div class="pub-links">
+                                            News:
+                                            <a href="https://www.wired.com/story/at-least-750-us-hospitals-faced-disruptions-during-last-years-crowdstrike-outage-study-finds/">Wired</a>,
+                                            <a href="https://www.forbes.com/sites/davidchou/2025/07/21/a-year-after-the-outage-for-healthcare-cios/">Forbes</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pub-year-group">
+                            <div class="pub-year">2024</div>
+                            <div class="pub-year-items">
+                                <div class="pub">
+                                    <div class="pub-thumb"><img src="images/pubs/unfiltered.jpg" alt="" loading="lazy"></div>
+                                    <div class="pub-text">
+                                        <a href="https://dl.acm.org/doi/10.1145/3589334.3645499"><b>Unfiltered:
+                                        Measuring Cloud-based Email Filtering Bypasses</b></a>
+                                        <div class="pub-authors">
+                                            <b>Sumanth Rao</b>, Enze Liu, Grant Ho, Geoffrey M.
+                                            Voelker, Stefan Savage.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>Proceedings of the ACM Web Conference
+                                            2024 (WWW '24)</em>
+                                        </div>
+                                        <div class="pub-links">
+                                            <a href="https://youtu.be/irhftyMU9As?si=0KwXdsGxefo_r5T6">talk</a>
+                                            |
+                                            <a href="papers/www2024-poster.pdf">poster</a>
+                                            |
+                                            News:
+                                            <a href="https://www.darkreading.com/cloud-security/cloud-email-filtering-bypass-attack">DarkReading</a>,
+                                            <a href="https://technews.acm.org/archives.cfm?fo=2024-04-apr/apr-01-2024.html">ACM
+                                            TechNews</a>,
+                                            <a href="https://tldrsec.com/p/tldr-sec-224">TL;DR
+                                            Sec</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pub-year-group">
+                            <div class="pub-year">2023</div>
+                            <div class="pub-year-items">
+                                <div class="pub">
+                                    <div class="pub-thumb"><img src="images/pubs/irr.jpg" alt="" loading="lazy"></div>
+                                    <div class="pub-text">
+                                        <a href="https://dl.acm.org/doi/10.1145/3618257.3624843"><b>IRRegularities
+                                        in the Internet Routing Registry</b></a>
+                                        <div class="pub-authors">
+                                            Ben Du, Katherine Izhikevich, <b>Sumanth Rao</b>,
+                                            Gautam Akiwate, Cecilia Testart, Alex C. Snoeren,
+                                            and kc claffy.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>Proceedings of the 2023 ACM Internet
+                                            Measurement Conference (IMC '23)</em>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pub">
+                                    <div class="pub-thumb"><img src="images/pubs/spyware.jpg" alt="" loading="lazy"></div>
+                                    <div class="pub-text">
+                                        <a href="https://petsymposium.org/popets/2023/popets-2023-0013.pdf"><b>No
+                                        Privacy Among Spies: Assessing the Functionality and
+                                        Insecurity of Consumer Android Spyware Apps</b></a>
+                                        <div class="pub-authors">
+                                            Enze Liu, <b>Sumanth Rao</b>, Sam Havron, Grant Ho,
+                                            Stefan Savage, Geoffrey M. Voelker, and Damon McCoy.
+                                        </div>
+                                        <div class="pub-venue">
+                                            <em>Proceedings on Privacy Enhancing Technologies
+                                            (PETS '23)</em>
+                                        </div>
+                                        <div class="pub-links">
+                                            <a href="https://kvgo.com/ftc/PrivacyCon-March-6-2024">PrivacyCon 2024</a>
+                                            |
+                                            <a href="papers/popets2023-spyware-poster.pdf">poster</a>
+                                            |
+                                            News:
+                                            <a href="https://today.ucsd.edu/story/spywarestudy2023">UC San Diego News</a>,
+                                            <a href="https://www.universityofcalifornia.edu/news/what-happens-when-your-phone-spying-you">UC News</a>,
+                                            <a href="https://cacm.acm.org/news/272766-spyware-lurks-in-android-smartphones/fulltext">CACM News</a>,
+                                            <a href="https://techxplore.com/news/2023-03-spying.html">Tech Xplore</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+
+                        <button type="button" class="pub-more-toggle"
+                        aria-controls="more-pubs" aria-expanded="false"
+                        hidden><i class="fa fa-caret-down" aria-hidden="true"></i><span>All publications</span></button>
+                        <script>
+                            (function () {
+                                var more = document.getElementById("more-pubs");
+                                var btn = document.querySelector(".pub-more-toggle");
+                                var heading = document.getElementById("pubs-heading");
+                                function setExpanded(open) {
+                                    more.hidden = !open;
+                                    btn.setAttribute("aria-expanded", String(open));
+                                    btn.querySelector("span").textContent = open ? "Recent publications" : "All publications";
+                                    heading.textContent = open ? "All Publications" : "Recent Publications";
+                                    btn.querySelector(".fa").className = open ? "fa fa-caret-up" : "fa fa-caret-down";
+                                }
+                                btn.hidden = false;
+                                btn.addEventListener("click", function () {
+                                    setExpanded(more.hidden);
+                                });
+                                // The "Publications" link at the top (or arriving
+                                // via #publications) shows the full list
+                                document.querySelectorAll('a[href="#publications"]').forEach(function (a) {
+                                    a.addEventListener("click", function () {
+                                        setExpanded(true);
+                                    });
+                                });
+                                setExpanded(location.hash === "#publications");
+                                // Thumbnail videos stay on their first frame
+                                // for visitors who ask for reduced motion
+                                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                                    document.querySelectorAll(".pub-thumb video").forEach(function (v) {
+                                        v.removeAttribute("autoplay");
+                                        v.pause();
+                                    });
+                                }
+                            })();
+                        </script>
+
+                        <p class="pub-note"><sup>*</sup>Equal contribution.</p>
+                    </section>
+
+                    <!-- Invited Talks -->
+                    <section id="talks">
+                        <div class="project-category"><h5>Invited Talks</h5></div>
+                        <ul class="cv-list bulleted">
+                            <li>Invited guest lecture Q&amp;A, <a
+                            href="https://ramakrishnansr.com/teaching/cse253-fall26">CSE
+                            253</a>, UC Santa Cruz (host: Ramakrishnan Sundara
+                            Raman), Fall 2026</li>
+                            <li>Measuring hospital ransomware attacks, CAIDA
+                            AIMS-5, Feb 2025</li>
+                            <li>Panel 6: Mobile Device Security, FTC PrivacyCon,
+                            March 2024
+                            | <a href="https://kvgo.com/ftc/PrivacyCon-March-6-2024">talk</a></li>
+                            <li>Having a great GSoC as an Open Source Newbie!,
+                            Google Open Source YouTube, Nov 2022
+                            | <a href="https://www.youtube.com/watch?v=dPUAEZVBrJg">talk</a></li>
+                        </ul>
+                    </section>
+
+                    <!-- Professional Service -->
+                    <section id="service">
+                        <div class="project-category"><h5>Professional Service</h5></div>
+                        <ul class="cv-list bulleted">
+                            <li><b>Program Committee:</b>
+                            <b>2027:</b> <a href="https://eurosp2027.ieee-security.org/committee-program.html">IEEE
+                            Euro S&amp;P</a>, SIGMETRICS;
+                            <b>2026:</b> <a href="https://raid2026.org/committees.html">RAID</a></li>
+                            <li><a href="https://chezbob.ucsd.edu">CSE Chezbob
+                            Bobfather</a>, UC San Diego (2025-2027)
+                            <span class="paper-award">
+                                <i class="fa fa-trophy" aria-hidden="true"></i>CSE
+                                Doctoral Award for Excellence in Service and
+                                Leadership (2026)
+                            </span></li>
+                            <li>CSE Graduate Student Council, UC San Diego
+                            (2025-present)</li>
+                            <!-- <li>CSE Visit Day Coordinator, UC San Diego (2026)</li> -->
+                            <li>Allyship Co-Chair, <a
+                            href="https://cse-gradwic.github.io">UCSD GradWic</a>
+                            (2023-2024)</li>
+                            <li>VP External, <a
+                            href="https://jgsc.eng.ucsd.edu/home">JGSC</a>, UC San
+                            Diego (2021-2023)</li>
+                        </ul>
+                    </section>
+
+                    <!-- Teaching & Mentoring -->
+                    <section id="teaching-mentoring">
+                        <div class="project-category"><h5>Teaching &amp; Mentoring</h5></div>
+                        <ul class="cv-list bulleted">
+                            <li>Guest Lecturer: Adaptive agentic worms and
+                            defenses, CSE 227 (Graduate Computer Security), UC
+                            San Diego, Oct 2026</li>
+                            <li>Teaching Assistant: Intro to Computer Security
+                            (Sp'23, Fa'22, Sp'22); Graduate Operating Systems
+                            (Wi'23)</li>
+                            <li>Google Summer of Code mentor, five students:
+                            <a href="https://summerofcode.withgoogle.com/archive/2020/projects/6307196188491776/">2020 (1)</a>
+                            | <a href="https://summerofcode.withgoogle.com/archive/2020/projects/4790628438769664/">2020 (2)</a>
+                            | <a href="https://summerofcode.withgoogle.com/projects/#4667597951336448">2021</a>
+                            | <a href="https://summerofcode.withgoogle.com/archive/2024/projects/vzXauDJb">2024</a></li>
+                            <li>Google Summer of Code student with the <a
+                            href="https://zulip.com/">Zulip Open Source
+                            Project</a>, <a
+                            href="https://summerofcode.withgoogle.com/archive/2019/projects/6423498090610688">2019</a></li>
+                        </ul>
+                    </section>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div id="sign">
+            <small>Website design inspired by <a href="https://diwenx.com/">this
+            page</a>, code <a href="https://github.com/sumanthvrao/sumanthvrao.github.io">here</a>.</small>
+        </div>
+    </body>
+</html>
